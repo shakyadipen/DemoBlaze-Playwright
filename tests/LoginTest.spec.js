@@ -1,7 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../Pages/LoginPage';
-//import { HomePage } from '../Pages/HomePage';
-//const login= new LoginPage(page);
+
 
 test.beforeEach(async ({ page }) => {
  
