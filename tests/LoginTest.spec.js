@@ -1,26 +1,22 @@
-import { test, expect } from '@playwright/test';
-import { LoginPage } from '../Pages/LoginPage';
+import { expect } from '@playwright/test';
+import test from '../Utils/Fixtures.js';
 
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page,loginPage }) => {
  
-    const login= new LoginPage(page);
-    await login.gotoLoginPage();
+   
+    await loginPage.gotoLoginPage();
 
 });
 test.afterEach(async ({ page }) => {
 await page.close();
 });
-test('Login With Valid Credentials', async ({ page }) => {
-    const login = new LoginPage(page);
-   // const home=new HomePage(page);
-    //perform login
-    await login.loginWithCredentials("rest123", "Test@123");
-    expect(login.isLogoutVisible()).toBeTruthy();
+test('Login With Valid Credentials', async ({ loginPage }) => {
+   
+    await loginPage.loginWithCredentials("rest123", "Test@123");
+    await loginPage.loginverify();
   
-//Home Test
 
-// await home.clickItem("Samsung galaxy s6");
 
  
 });
