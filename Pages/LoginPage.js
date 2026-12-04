@@ -23,6 +23,9 @@ class LoginPage {
 
         return await this.loginVerify.isVisible();
     }
+    async loginverify(){
+        await this.loginVerify.waitFor({ state: 'visible'});
+    }
 }
 
 export default LoginPage;

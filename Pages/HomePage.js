@@ -19,7 +19,7 @@ class HomePage {
     }
     async clickAddToCart() {
       
-        await this.addToCartButton.waitFor({ state: 'visible', timeout: 5000 });
+        await this.addToCartButton.waitFor({ state: 'visible' });
         await this.addToCartButton.click();
     }
     async acceptDialog() {
@@ -31,6 +31,7 @@ class HomePage {
         });
     }
     async gotoCart() {
+        await this.cartLink.waitFor({ state: 'visible'});
         await this.cartLink.click();
     }
 

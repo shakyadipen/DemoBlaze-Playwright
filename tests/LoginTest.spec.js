@@ -19,7 +19,7 @@ test('Login With Valid Credentials', async ({ page }) => {
     expect(login.isLogoutVisible()).toBeTruthy();
   
 //Home Test
- await page.waitForTimeout(3000);
+
 // await home.clickItem("Samsung galaxy s6");
 
  
